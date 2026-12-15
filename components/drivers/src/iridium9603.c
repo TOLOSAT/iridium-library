@@ -896,7 +896,7 @@ static returnCode_t IridiumSBDGetDataFromBuffer(iridiumInst_t *iridium_inst, iri
     {
         uint8_t raw_message[IRIDIUM_LENGTH_SIZE + IRIDIUM_SBD_RX_MSG_SIZE + IRIDIUM_CHECKSUM_SIZE] = { 0 }; // 2 bytes length + Max size of the
                                                                                                             // message + 2 bytes checksum
-        uint32_t raw_message_size = 0u;
+        uint32_t raw_message_size                                                                  = 0u;
 
         // Send the message to the buffer
         return_value = IridiumSendCommand(iridium_inst, AT_CMD_SBD_READ_BIN_DATA, AT_CMD_SBD_READ_BIN_DATA_SIZE, NULL, 0u, 0u, (char *)&raw_message,
